@@ -1,11 +1,14 @@
-a = float(input("введите первое"))
-b = float(input("введите второе"))
-print(a+b)
-print(a-b)
-print(a*b)
-print(a**b)
-if b == 0 :
-    print("на ноль делить нельзя")
+a = float(input("Введите первое число: "))
+b = float(input("Введите второе число: "))
+
+print("Сумма:", a + b)
+print("Разность:", a - b)
+print("Произведение:", a * b)
+print("Возведение в степень:", a ** b)
+
+if b == 0:
+    print("На ноль делить нельзя")
 else:
-    print(a//b)
-    print(a%b)
+    print("Обычное деление:", a / b)
+    print("Целочисленное деление:", a // b)
+    print("Остаток от деления:", a % b)

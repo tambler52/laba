@@ -6,7 +6,7 @@ def cache(func):
         if key in saved_results:
             print("резулитат взят из кэша",args,kwargs)
             return saved_results[key]
-        if key not in saved_results:
+        else:
             print("считаем",args,kwargs)
             res = func(*args,**kwargs)
             saved_results[key] = res

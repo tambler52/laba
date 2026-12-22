@@ -44,10 +44,25 @@ while True:
         
         ostatok = vsego_dohod - vsego_rashod
         print("остаток:", ostatok)
+
+        max_rashod = 0
+        top_kat = ""
+        for kat in rashody:
+            if rashody[kat] > max_rashod:
+                max_rashod = rashody[kat]
+                top_kat = kat
         
         print("совет")
+        if top_kat != "":
+            print("больше всего денег ушло на:", top_kat, "-", max_rashod)
+            print("попробуй сократить расходы в категории:", top_kat)
+
         if ostatok > 0:
             print("отлично, ты в плюсе! отложи эти деньги на крупную покупку.")
+            cel = float(input("введи цену крупной покупки:").strip())
+            if cel > 0:
+                mes = round(cel / ostatok, 1)
+                print("накопишь на цель за", mes, "мес.")
         elif ostatok == 0:
             print("ты потратил всё. попробуй в следующем месяце отложить хоть что-то.")
         else:

@@ -1,6 +1,5 @@
-slovo = input()
+slovo = input("Введите строку: ").lower().replace(" ", "")
 if slovo == slovo[::-1]:
-    print("палиндром")
+    print("Палиндром")
 else:
-    print("не палиндром")
-    
+    print("Не палиндром")
