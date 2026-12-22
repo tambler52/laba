@@ -7,11 +7,6 @@ class Student:
         self.spisok_discp = []
         self.marks = {}
 
-        
-
-
-
-
 class Discipline:
 
     def __init__(self,name,specialty,kafedra):
@@ -19,16 +14,11 @@ class Discipline:
         self.specialty = specialty
         self.kafedra = kafedra
         
-
-
-
 class Kafedra:
     def __init__(self,name):
         self.name = name
         self.spisok_discp = []
         
-
-
 class Faculty:
     def __init__(self,name):
         self.name = name
@@ -173,7 +163,7 @@ class Faculty:
             return 
         
         with open("vedomost.txt", "w", encoding="utf-8") as file:
-            file.write("id студента: " + str(student.id))
+            file.write("id студента: " + str(student.id) + "\n")
             file.write("студент: " + student.name + "\n")
             file.write("специальность: " + student.specialty + "\n")
             file.write("дисциплины и оценки:\n")
@@ -213,7 +203,7 @@ while True:
     print("2.показать всех студентов")
     print('3.отчислить студента')
     print("4.запись на дисциплину")
-    print("5.ыставить оценку")
+    print("5.выставить оценку")
     print("6.удалить студента c дисциплины")
     print("7.перевести студента в следующий семестр")
     print("8.записать в файл")
@@ -227,9 +217,7 @@ while True:
         new_name = input("введите имя:")
         new_spec = input("введите специальность:")
         stud_id = int(input("введите id:"))
-        new_student = Student(new_name, new_spec, stud_id)
         faculty.zachislit_studenta(new_name,new_spec,stud_id)
-        print("студент", new_name, "зачислен")
     elif choice == "2":
         print("список студентов:")
         for student in faculty.students:
@@ -263,4 +251,3 @@ while True:
         faculty.vedomost(stud_id) 
     else:
         print("нет такого пункта")
-        
