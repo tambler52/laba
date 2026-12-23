@@ -8,7 +8,7 @@ itog = {}
 for tovar in prodazhi:
     name = tovar["name"]
     viruchka = tovar["price"] * tovar["count"]
-    itog[name] = viruchka
+    itog[name] = itog.get(name, 0) + viruchka
 print("Выручка по товарам:")
 for name in itog:
     print(name, "-", itog[name], "бун.")
